@@ -11,6 +11,7 @@ export class App {
   protected readonly title = signal('My Recipe Box');
   protected readonly recipes = signal<RecipeModel[]>(MOCK_RECIPES);
   protected readonly currentRecipe = signal(0);
+  protected readonly servingSize = signal<number[]>([]);
 
   protected previous(): void {
     if(this.currentRecipe() > 0) {
@@ -30,5 +31,26 @@ export class App {
       this.currentRecipe.set(0);
     }
     console.log('Next Recipe Clicked!');
+  }
+
+  protected incrementServingSize(): void {
+    this.servingSize.update(currentValue => {
+      var currentRecipeServiceSize = currentValue[this.currentRecipe()];
+      currentRecipeServiceSize = (currentRecipeServiceSize || 0) + 1;
+      currentValue[this.currentRecipe()] = currentRecipeServiceSize;
+      return [...currentValue];
+    })
+  }
+
+  protected decrementServingSize(): void {
+    this.servingSize.update(currentValue => {
+      var currentRecipeServiceSize = currentValue[this.currentRecipe()];
+      if((currentRecipeServiceSize || 0) <= 0) {
+        return [...currentValue];
+      }
+      currentRecipeServiceSize = (currentRecipeServiceSize || 0) - 1;
+      currentValue[this.currentRecipe()] = currentRecipeServiceSize;
+      return [...currentValue];
+    })
   }
 }

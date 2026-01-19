@@ -4,9 +4,12 @@
           <h1>{{ title() }}</h1>
           <h2>{{ recipes()[currentRecipe()].name }}</h2>
           <p>{{ recipes()[currentRecipe()].description }}</p>
+          <p>Serving size: {{ servingSize()[currentRecipe()] }}</p>
           <button (click)="previous()">Previous</button>
           <button (click)="next()">Next</button>
+          <button (click)="incrementServingSize()">+</button>
+          <button (click)="decrementServingSize()">-</button>
         </div>
       </div>
     </main>
-    
+
