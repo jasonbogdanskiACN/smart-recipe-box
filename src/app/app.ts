@@ -1,6 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, computed } from '@angular/core';
 import { MOCK_RECIPES } from './mock-recipes';
-import { RecipeModel } from './models';
+import { RecipeModel, Ingredient } from './models';
 
 @Component({
   selector: 'app-root',
@@ -32,6 +32,12 @@ export class App {
     }
     console.log('Next Recipe Clicked!');
   }
+
+  protected readonly adjustedIngredients = computed(() => 
+    this.recipes()[this.currentRecipe()].ingredients.map(ingredient => ({
+      ...ingredient,
+      quantity: ingredient.quantity * this.servingSize()[this.currentRecipe()]
+    })));
 
   protected incrementServingSize(): void {
     this.servingSize.update(currentValue => {
