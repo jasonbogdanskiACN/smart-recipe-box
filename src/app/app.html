@@ -3,6 +3,7 @@
         <div class="centered-content">
           <h1>{{ title() }}</h1>
           <h2>Name: {{ recipes()[currentRecipe()].name }}</h2>
+          <img [src]="recipes()[currentRecipe()].imgUrl" alt="User Avatar" />
           <p>Description:{{ recipes()[currentRecipe()].description }}</p>
           <ul>
             @for (item of adjustedIngredients(); track item.name) {
