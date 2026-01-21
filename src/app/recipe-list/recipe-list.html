@@ -1,0 +1,23 @@
+    <main class="main">
+      <div class="content">
+        <div class="centered-content">
+          <h1>{{ title() }}</h1>
+          <h2>Name: {{ recipes()[currentRecipe()].name }}</h2>
+          <img [src]="recipes()[currentRecipe()].imgUrl" alt="User Avatar" />
+          <p>Description:{{ recipes()[currentRecipe()].description }}</p>
+          <ul>
+            @for (item of adjustedIngredients(); track item.name) {
+              <li>Name: {{ item.name }}</li>
+              <li>Quantity: {{ item.quantity }}</li>
+            } @empty {
+              <li>No items found.</li>
+            }
+          </ul>
+          <p>Serving size: {{ servingSize()[currentRecipe()] }}</p>
+          <button (click)="previous()">Previous</button>
+          <button (click)="next()">Next</button>
+          <button (click)="incrementServingSize()">+</button>
+          <button (click)="decrementServingSize()">-</button>
+        </div>
+      </div>
+    </main>
